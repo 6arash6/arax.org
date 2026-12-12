@@ -11,7 +11,7 @@ metadata:
   title:
     default: ARAX LABS
     template: '%s — ARAX LABS'
-  description: "AI-Driven Predictive Scaling for Energy-Efficient Data Center Infrastructure. Reduce energy costs by 15-30%."
+  description: "ARAX LABS builds Power Saver Mode for AI and HPC data centers — adaptive, energy-aware infrastructure control from Vienna."
   robots:
     index: true
     follow: true
@@ -41,4 +41,4 @@ analytics:
       id: null
 
 ui:
-  theme: 'system'
+  theme: 'dark'

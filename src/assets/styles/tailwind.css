@@ -115,3 +115,11 @@
 .dd *:first-child {
   margin-top: 0;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 88px;
+}

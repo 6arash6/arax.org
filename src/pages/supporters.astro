@@ -2,9 +2,9 @@
 import Layout from '~/layouts/Layout.astro';
 
 const metadata = {
-  title: 'ARAX LABS — Backed By',
+  title: 'ARAX LABS — Ecosystem & Roadmap',
   description:
-    'ARAX LABS is built inside Vienna\u2019s startup ecosystem and on open infrastructure. The programmes that support us, the stack we build on, and the founder credit programmes we are applying to next.',
+    'Vienna roots, global backbone: ARAX LABS programme applications, transparent status labels, three-chapter product story, and startup cloud credit roadmap.',
   ignoreTitleTemplate: true,
 };
 ---
@@ -13,11 +13,11 @@ const metadata = {
   <style is:global>
     :root {
       color-scheme: dark;
-      --arax-bg: #060b14;
-      --arax-surface: rgba(10, 17, 30, 0.72);
-      --arax-border: rgba(132, 204, 255, 0.16);
+      --arax-bg: #030620;
+      --arax-surface: rgba(16, 24, 40, 0.78);
+      --arax-border: rgba(54, 65, 83, 0.72);
       --arax-text: #e7f0ff;
-      --arax-muted: rgba(231, 240, 255, 0.72);
+      --arax-muted: rgba(231, 240, 255, 0.76);
       --arax-accent: #59b8ff;
       --arax-accent-2: #8df0c8;
       --arax-warn: #f6c177;
@@ -26,9 +26,9 @@ const metadata = {
     body {
       margin: 0;
       background:
-        radial-gradient(circle at top left, rgba(89, 184, 255, 0.18), transparent 32%),
-        radial-gradient(circle at 85% 20%, rgba(141, 240, 200, 0.16), transparent 24%),
-        linear-gradient(160deg, #04070d 0%, #07121f 52%, #020408 100%);
+        radial-gradient(circle at top left, rgba(1, 97, 239, 0.2), transparent 34%),
+        radial-gradient(circle at 85% 20%, rgba(0, 201, 80, 0.14), transparent 26%),
+        #030620;
       color: var(--arax-text);
       font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
     }
@@ -178,21 +178,6 @@ const metadata = {
       color: #bfe4ff;
     }
 
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .chip {
-      padding: 0.55rem 1rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.04);
-      font-weight: 600;
-      font-size: 0.98rem;
-    }
-
     .honest {
       border: 1px dashed rgba(141, 240, 200, 0.35);
       border-radius: 18px;
@@ -215,8 +200,8 @@ const metadata = {
       display: inline-block;
       padding: 0.9rem 1.8rem;
       border-radius: 999px;
-      background: var(--arax-accent);
-      color: #04101f;
+      background: #0161ef;
+      color: #ffffff;
       font-weight: 700;
       text-decoration: none;
     }
@@ -225,7 +210,7 @@ const metadata = {
       margin-top: 4rem;
       padding-top: 1.5rem;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      color: rgba(231, 240, 255, 0.45);
+      color: rgba(231, 240, 255, 0.52);
       font-size: 0.85rem;
       line-height: 1.6;
     }
@@ -237,34 +222,34 @@ const metadata = {
       <a class="home" href="/">← Back to araxlabs.org</a>
     </div>
 
-    <span class="eyebrow">Support &amp; Ecosystem</span>
-    <h1>Backed by the ecosystem that builds the internet.</h1>
+    <span class="eyebrow">Ecosystem &amp; Roadmap</span>
+    <h1>Vienna roots. Global backbone. We built anyway.</h1>
     <p class="lede">
-      Every data center is watched, around the clock, by software that keeps it healthy. But nobody was
-      watching the watchers — or asking what they cost. ARAX LABS started with that question. We build the
-      company the lean way: inside Vienna&apos;s startup ecosystem, and on the founder programmes the big
-      technology platforms run for early-stage teams.
+      Every data center is watched, around the clock, by software that keeps it healthy. But nobody was watching the
+      watchers — or asking what they cost. ARAX LABS started with that question, building lean in Vienna while
+      applying to Austrian innovation programmes and startup cloud tracks.
     </p>
 
     <section>
-      <h2>Programme support</h2>
-      <p class="section-sub">The programmes ARAX LABS is part of, and the ones with an application in.</p>
+      <h2>Programme pipeline</h2>
+      <p class="section-sub">
+        Current pre-founding programme status and upcoming deep-tech grant applications, labelled honestly.
+      </p>
       <div class="grid-2">
         <div class="card">
-          <span class="status in">In the programme</span>
+          <span class="status applied">Pre-Qualification</span>
           <h3>INiTS — Vienna&apos;s High-Tech Incubator</h3>
           <p>
-            ARAX LABS is a participant in the INiTS ScaleUp programme in Vienna. INiTS is the university
-            incubator founded by the University of Vienna, TU Wien and the Vienna Business Agency, and has
-            supported technology startups in Vienna for over two decades.
+            ARAX LABS is in the INiTS pre-qualification track in Vienna while preparing pilot engagements and formal
+            incorporation steps.
           </p>
         </div>
         <div class="card">
-          <span class="status applied">Application submitted</span>
-          <h3>AWS First Incubator 2026</h3>
+          <span class="status next">Preparing / Applying</span>
+          <h3>aws First Incubator (Call #3) &amp; FFG</h3>
           <p>
-            Our pitch for the AWS First Incubator 2026 is submitted. The programme supports early-stage
-            startups in Austria building on AWS, with mentoring, technical support and cloud credits.
+            Preparing our Call #3 reapplication for Austria Wirtschaftsservice (aws) alongside FFG deep-tech R&amp;D
+            grant tracks to fund metered pilot validation.
           </p>
         </div>
       </div>
@@ -273,34 +258,32 @@ const metadata = {
     <section>
       <h2>The story so far</h2>
       <p class="section-sub">
-        We tell our story in chapters, not in spec sheets. The details belong in the room with our partners —
-        the story belongs to everyone.
+        We tell our public story in chapters, not in spec sheets. Technical architecture stays in the room with pilot
+        partners; the purpose belongs in the open.
       </p>
       <div class="grid-3">
         <div class="card">
           <span class="status next">Chapter 1</span>
           <h3>The unwatched watchers</h3>
           <p>
-            Modern infrastructure is monitored by layers of software that run on every machine, all day.
-            Each layer is useful. Together, they quietly consume a real share of the very resources they
-            watch — and almost nobody itemises that bill.
+            Modern infrastructure is monitored by layers of software running on every machine, all day. Together, those
+            layers consume a real share of the very resources they watch — and almost nobody itemises that bill.
           </p>
         </div>
         <div class="card">
           <span class="status next">Chapter 2</span>
           <h3>We built a scale</h3>
           <p>
-            So we built a way to weigh the watchers: to see, workload by workload, what staying observable
-            actually costs in compute and energy. Some of what we found surprised even us.
+            We built an experimental scale to weigh workload by workload what staying observable costs in compute and
+            energy, separating noisy static polling from real operational signal.
           </p>
         </div>
         <div class="card">
           <span class="status next">Chapter 3</span>
           <h3>Same eyes, smaller footprint</h3>
           <p>
-            The goal was never less visibility — it is the same visibility at a fraction of the cost. That
-            is the product we are building, and the chapter we are writing now, with pilot partners in
-            Vienna and beyond.
+            The goal was never less visibility — it is the same visibility at lower overhead, with human-gated safety
+            and per-job euro clarity for infrastructure teams.
           </p>
         </div>
       </div>
@@ -309,67 +292,67 @@ const metadata = {
     <section>
       <h2>The founder stack</h2>
       <p class="section-sub">
-        Big technology platforms run credit programmes so early startups can build on their infrastructure
-        for free. We run on one free tier today, and these are the programmes on our application roadmap —
-        each labelled with its real status.
+        Major platforms run startup credit programmes so early teams can build and validate cleanly. Here is what we run
+        today and the programmes on our application roadmap.
       </p>
       <div class="grid-3">
         <div class="card">
           <span class="status in">In use</span>
           <h3>Oracle Cloud Free Tier</h3>
-          <p class="big">Always-free instances, Frankfurt region</p>
-          <p>Our earliest experiments run on Oracle Cloud&apos;s always-free tier — proof you can start with almost nothing.</p>
+          <p class="big">Always-free infrastructure, Frankfurt region</p>
+          <p>Core always-free tooling runs on Frankfurt instances today — proof you can bootstrap with discipline.</p>
         </div>
         <div class="card">
           <span class="status next">Applying next</span>
           <h3>Cloudflare for Startups</h3>
           <p class="big">Up to $250,000 in platform credits</p>
-          <p>Edge, security and developer-platform credits — and being part of an approved accelerator counts as a bonus on the application.</p>
+          <p>Edge, DNS, security, and developer-platform credits as we incorporate and grow pilot traffic.</p>
         </div>
         <div class="card">
           <span class="status next">Applying next</span>
           <h3>AWS Activate</h3>
-          <p class="big">Up to $200,000 in AWS credits via Activate Portfolio</p>
-          <p>The natural next step alongside our AWS First Incubator application.</p>
+          <p class="big">Up to $200,000 in AWS credits via Activate</p>
+          <p>Planned alongside our aws First Incubator Call #3 and Vienna ecosystem applications.</p>
         </div>
         <div class="card">
           <span class="status next">Applying next</span>
           <h3>Google for Startups Cloud Program</h3>
-          <p class="big">Up to $200,000 — up to $350,000 for AI-first startups</p>
-          <p>Two years of Google Cloud credits, training and startup experts for funded teams.</p>
+          <p class="big">Up to $200,000 — up to $350,000 AI tier</p>
+          <p>Multi-year cloud credits and technical advisory targeted after incorporation.</p>
         </div>
         <div class="card">
           <span class="status next">Applying next</span>
           <h3>Microsoft for Startups</h3>
           <p class="big">Up to $150,000 in Azure credits</p>
-          <p>Founders Hub credits plus technical advisory — relevant for our Azure and OpenShift work.</p>
+          <p>Founders Hub credits and architecture review for multi-cloud enterprise testbeds.</p>
         </div>
         <div class="card">
           <span class="status next">Applying next</span>
           <h3>NVIDIA Inception</h3>
-          <p class="big">Free membership, GPU ecosystem access</p>
-          <p>Built for AI startups: partner offers, training and go-to-market support for GPU workloads.</p>
+          <p class="big">Membership &amp; GPU ecosystem access</p>
+          <p>Ecosystem support for AI compute profiling and GPU-cluster workload scheduling research.</p>
         </div>
       </div>
       <div class="honest">
-        <strong>Our rule for this page:</strong> a programme appears as support only when it is real.
-        “In use” means we run on it today, “Application submitted” means exactly that, and “Applying next” is
-        a roadmap — published openly, because we think more founders should know these programmes exist.
+        <strong>Our rule for this page:</strong> every status is literal. &ldquo;In use&rdquo; means live today,
+        &ldquo;Pre-Qualification&rdquo; means early evaluation without a signed incubation contract yet, and
+        &ldquo;Preparing / Applying next&rdquo; describes our active application pipeline — zero premature claims.
       </div>
     </section>
 
     <div class="cta">
       <h2>Building infrastructure with us?</h2>
       <p class="section-sub" style="margin-left:auto;margin-right:auto;">
-        We are looking for pilot partners in data centers and energy — and a business co-founder in Vienna.
+        We are looking for infrastructure design partners for free 2-week baseline assessments and a business
+        co-founder in Vienna.
       </p>
       <a href="/#contact">Get in touch</a>
     </div>
 
     <footer>
-      © 2026 ARAX LABS. Programme and product names are trademarks of their respective owners; listing a
-      programme under “Applying next” describes our application roadmap and does not imply endorsement or
-      acceptance. Credit figures are the programmes&apos; published maximums, checked November 2026.
+      © 2026 ARAX LABS · Vienna, Austria. Programme and product names are trademarks of their respective owners; listing
+      a programme under &ldquo;Preparing&rdquo; or &ldquo;Applying next&rdquo; describes our roadmap and does not
+      imply endorsement or acceptance. Status verified December 2026.
     </footer>
   </div>
 </Layout>

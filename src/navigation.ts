@@ -1,16 +1,13 @@
-import { getPermalink, getAsset } from './utils/permalinks';
-
 export const headerData = {
   links: [
-    { text: 'Problem', href: '#problem' },
-    { text: 'Solution', href: '#solution' },
-    { text: 'Technology', href: '#technology' },
-    { text: 'Results', href: '#results' },
-    { text: 'Market', href: '#market' },
-    { text: 'Team', href: '#team' },
-    { text: 'Backed by', href: '/supporters' },
+    { text: 'Problem', href: '/#problem' },
+    { text: 'How It Works', href: '/#solution' },
+    { text: 'Roadmap', href: '/#roadmap' },
+    { text: 'Pilots', href: '/#pilots' },
+    { text: 'Team', href: '/#team' },
+    { text: 'Ecosystem', href: '/supporters' },
   ],
-  actions: [{ text: 'Contact', href: '#contact' }],
+  actions: [{ text: 'Contact', href: '/#contact' }],
 };
 
 export const footerData = {
@@ -18,32 +15,31 @@ export const footerData = {
     {
       title: 'ARAX LABS',
       links: [
-        { text: 'Problem', href: '#problem' },
-        { text: 'Solution', href: '#solution' },
-        { text: 'Technology', href: '#technology' },
-        { text: 'Market', href: '#market' },
-        { text: 'Backed by', href: '/supporters' },
+        { text: 'Problem', href: '/#problem' },
+        { text: 'How It Works', href: '/#solution' },
+        { text: 'Roadmap', href: '/#roadmap' },
+        { text: 'Pitch Deck', href: '/pitch-deck' },
+        { text: 'Ecosystem', href: '/supporters' },
       ],
     },
     {
       title: 'Resources',
       links: [
-        { text: 'YouTube', href: 'https://www.youtube.com/@AraX-Labs' },
+        { text: 'YouTube (@AraX-Labs)', href: 'https://www.youtube.com/@AraX-Labs' },
         { text: 'GitHub', href: 'https://github.com/6arash6' },
-        { text: 'LinkedIn (Company)', href: 'https://www.linkedin.com/company/araxai' },
-        { text: 'LinkedIn', href: 'https://linkedin.com/in/arash-javan' },
+        { text: 'LinkedIn (AraX)', href: 'https://www.linkedin.com/company/araxai' },
+        { text: 'LinkedIn (Founder)', href: 'https://linkedin.com/in/arash-javan' },
       ],
     },
   ],
-  secondaryLinks: [
-    { text: 'Contact', href: '#contact' },
-  ],
+  secondaryLinks: [{ text: 'Contact', href: '/#contact' }],
   socialLinks: [
     { ariaLabel: 'YouTube', icon: 'tabler:brand-youtube', href: 'https://www.youtube.com/@AraX-Labs' },
     { ariaLabel: 'GitHub', icon: 'tabler:brand-github', href: 'https://github.com/6arash6' },
-    { ariaLabel: 'LinkedIn', icon: 'tabler:brand-linkedin', href: 'https://linkedin.com/in/arash-javan' },
+    { ariaLabel: 'LinkedIn (AraX)', icon: 'tabler:brand-linkedin', href: 'https://www.linkedin.com/company/araxai' },
+    { ariaLabel: 'LinkedIn (Founder)', icon: 'tabler:user', href: 'https://linkedin.com/in/arash-javan' },
   ],
   footNote: `
-    © 2026 ARAX LABS. All rights reserved.
+    © 2026 ARAX LABS · Vienna, Austria. All rights reserved.
   `,
 };

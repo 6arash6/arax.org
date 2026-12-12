@@ -1,489 +1,435 @@
 ---
+import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
-
 import Hero from '~/components/widgets/Hero.astro';
-import Note from '~/components/widgets/Note.astro';
-import Features from '~/components/widgets/Features.astro';
-import Features2 from '~/components/widgets/Features2.astro';
-import Stats from '~/components/widgets/Stats.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
+import WebGPUPowerSaver from '~/components/widgets/WebGPUPowerSaver.astro';
 import Contact from '~/components/widgets/Contact.astro';
 
 const metadata = {
-  title: 'ARAX LABS — AI-Driven Predictive Scaling for Energy-Efficient Infrastructure',
+  title: 'ARAX LABS — Power Saver Mode for AI & HPC Data Centers',
   ignoreTitleTemplate: true,
 };
 ---
 
 <Layout metadata={metadata}>
-  <!-- Hero Widget ******************* -->
-
+  <!-- Hero Section -->
   <Hero
+    tagline="Vienna · Energy-Aware Infrastructure"
     actions={[
       {
         variant: 'primary',
-        text: 'See Our Solution',
-        href: '#solution',
-        icon: 'tabler:arrow-down',
+        text: 'Try Interactive Demo',
+        href: '#demo',
+        icon: 'tabler:player-play',
       },
-      { variant: 'secondary', text: 'View Pitch Deck', href: '/pitch-deck' },
-      { text: 'Get in Touch', href: '#contact' },
-    ]}
-  >
-    <Fragment slot="title">
-      <span class="text-accent dark:text-white">ARAX LABS</span>
-    </Fragment>
-
-    <Fragment slot="subtitle">
-      <span class="font-semibold">AI-Driven Predictive Scaling</span> for Energy-Efficient Infrastructure.<br />
-      Reduce data center energy costs by <span class="font-semibold">15–30%</span> through intelligent predictive scaling.
-    </Fragment>
-  </Hero>
-
-  <!-- Note Widget ******************* -->
-
-  <Note title="INiTS ScaleUp 2025 | AWS First Incubator 2026 | TRL 6" description="Validated on real Kubernetes clusters — not just a thesis project." />
-
-  <!-- Problem Section *************** -->
-
-  <section id="problem" class="py-16 md:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center dark:text-gray-200">The Problem</h2>
-      <p class="text-muted text-lg mb-12 text-center max-w-2xl mx-auto dark:text-slate-300">
-        Data centers waste billions in energy every year. The AI boom is making it worse.
-      </p>
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-          <div class="text-5xl font-bold text-primary mb-4">~30%</div>
-          <p class="text-gray-900 dark:text-gray-100 text-xl font-medium mb-4">of data center energy is wasted</p>
-          <ul class="space-y-3 text-gray-600 dark:text-gray-400">
-            <li class="flex items-start gap-3">
-              <span class="text-primary mt-1">→</span>
-              <span>Zombie workloads running with no real purpose</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-primary mt-1">→</span>
-              <span>Static resource allocation that doesn't adapt to actual load</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-primary mt-1">→</span>
-              <span>Observability systems scraping constantly — even when nothing happens</span>
-            </li>
-          </ul>
-        </div>
-        <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-          <div class="text-5xl font-bold text-amber-500 mb-4">Grid Stress</div>
-          <p class="text-gray-900 dark:text-gray-100 text-xl font-medium mb-4">AI boom is overloading energy grids</p>
-          <ul class="space-y-3 text-gray-600 dark:text-gray-400">
-            <li class="flex items-start gap-3">
-              <span class="text-amber-500 mt-1">→</span>
-              <span>Single AI training run: hundreds of megawatts</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-amber-500 mt-1">→</span>
-              <span>Grid operators can't predict data center load</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-amber-500 mt-1">→</span>
-              <span>Emergency peak power is expensive & dirty</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Solution Section *************** -->
-
-  <section id="solution" class="py-16 md:py-20 bg-gray-50 dark:bg-gray-900">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center dark:text-gray-200">The Solution</h2>
-      <p class="text-muted text-lg mb-12 text-center max-w-2xl mx-auto dark:text-slate-300">
-        AI-driven predictive scaling that reduces energy consumption by 15–30%.
-      </p>
-      
-      <!-- Big stat -->
-      <div class="text-center mb-16">
-        <div class="text-6xl md:text-8xl font-bold text-primary mb-4">15–30%</div>
-        <p class="text-xl text-gray-600 dark:text-gray-400">OPEX reduction through predictive scaling</p>
-      </div>
-
-      <!-- Three pillars -->
-      <div class="grid md:grid-cols-3 gap-8 mb-16">
-        <div class="text-center p-8 rounded-lg border border-gray-200 dark:border-gray-700">
-          <div class="text-4xl mb-4">🔮</div>
-          <h3 class="text-gray-900 dark:text-gray-100 text-xl font-semibold mb-3">Predictive</h3>
-          <p class="text-gray-600 dark:text-gray-400">Forecast workload stability before problems occur. Not reactive autoscaling — proactive optimization.</p>
-        </div>
-        <div class="text-center p-8 rounded-lg border border-gray-200 dark:border-gray-700">
-          <div class="text-4xl mb-4">🔧</div>
-          <h3 class="text-gray-900 dark:text-gray-100 text-xl font-semibold mb-3">Tool-Agnostic</h3>
-          <p class="text-gray-600 dark:text-gray-400">Works across Kubernetes, Slurm, MPI, OpenStack, Terraform. No vendor lock-in.</p>
-        </div>
-        <div class="text-center p-8 rounded-lg border border-gray-200 dark:border-gray-700">
-          <div class="text-4xl mb-4">⚡</div>
-          <h3 class="text-gray-900 dark:text-gray-100 text-xl font-semibold mb-3">Energy-Aware</h3>
-          <p class="text-gray-600 dark:text-gray-400">Minimizes monitoring overhead while maintaining SRE visibility. Kepler-validated energy savings.</p>
-        </div>
-      </div>
-
-      <!-- Tech brief -->
-      <div class="text-center p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-        <p class="text-gray-600 dark:text-gray-400">
-          <strong class="text-gray-900 dark:text-gray-100">Core:</strong> eBPF + Kepler telemetry · LightGBM models · ~4ms inference · Model-Predictive Control
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Grid-SaaS Section *************** -->
-
-  <section id="gridsaas" class="py-16 md:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center dark:text-gray-200">The Vision: Grid-SaaS</h2>
-      <p class="text-muted text-lg mb-12 text-center max-w-2xl mx-auto dark:text-slate-300">
-        From data center optimization to energy utility intelligence.
-      </p>
-
-      <!-- Pivot flow -->
-      <div class="grid md:grid-cols-2 gap-8 items-center mb-16">
-        <div class="p-8 rounded-lg border border-gray-200 dark:border-gray-700">
-          <div class="text-sm text-primary font-semibold mb-2">Phase 1 — B2B</div>
-          <h3 class="text-gray-900 dark:text-gray-100 text-xl font-semibold mb-3">Data Center Optimization</h3>
-          <p class="text-gray-600 dark:text-gray-400">Data centers reduce their energy costs by 15–30% through intelligent predictive scaling.</p>
-        </div>
-        <div class="p-8 rounded-lg border-2 border-primary bg-primary/5">
-          <div class="text-sm text-primary font-semibold mb-2">Phase 2 — B2B2B</div>
-          <h3 class="text-gray-900 dark:text-gray-100 text-xl font-semibold mb-3">Grid-SaaS for Energy Utilities</h3>
-          <p class="text-gray-600 dark:text-gray-400">Energy utilities predict data center load to manage grid congestion caused by the AI boom.</p>
-        </div>
-      </div>
-
-      <!-- Quote -->
-      <blockquote class="border-l-4 border-primary pl-6 py-4 mb-12">
-        <p class="text-gray-600 dark:text-gray-400 italic text-lg leading-relaxed">
-          "Our customer is no longer just the data center trying to save power. Our customer is the energy utility provider. We sell them predictive load forecasting to manage grid congestion caused by the AI boom."
-        </p>
-      </blockquote>
-
-      <!-- Benefits -->
-      <div class="flex flex-wrap gap-3 justify-center">
-        <span class="px-4 py-2 rounded-lg text-sm border border-primary/30 bg-primary/10 text-primary">Demand Response</span>
-        <span class="px-4 py-2 rounded-lg text-sm border border-primary/30 bg-primary/10 text-primary">Day-Ahead Market Optimization</span>
-        <span class="px-4 py-2 rounded-lg text-sm border border-primary/30 bg-primary/10 text-primary">Renewable Integration</span>
-        <span class="px-4 py-2 rounded-lg text-sm border border-primary/30 bg-primary/10 text-primary">EU EED Compliance</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Dashboard Section *************** -->
-
-  <section id="dashboard" class="py-16 md:py-20 bg-gray-50 dark:bg-gray-900">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center dark:text-gray-200">Dashboard Preview</h2>
-      <p class="text-muted text-lg mb-12 text-center max-w-2xl mx-auto dark:text-slate-300">
-        Live monitoring: chaos experiments, CPU metrics, stability timeline.
-      </p>
-
-      <!-- Dashboard placeholder -->
-      <div class="rounded-2xl overflow-hidden mb-8 border border-gray-200 dark:border-gray-700">
-        <div class="aspect-video bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 flex items-center justify-center relative">
-          <img src="/img/dashboard/grafana-preview.png" alt="ARAX LABS Dashboard" class="w-full h-full object-cover" onerror="this.style.display='none'" />
-          <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-8 dashboard-fallback" style="display:none;">
-            <div class="text-6xl mb-4">📊</div>
-            <p class="text-gray-900 dark:text-gray-100 text-xl font-semibold mb-2">Dashboard Demo Coming Soon</p>
-            <p class="text-gray-600 dark:text-gray-400">Recording with Noteboom...</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Features -->
-      <div class="flex flex-wrap gap-3 justify-center">
-        <span class="px-4 py-2 rounded-lg text-sm border border-primary/30 bg-primary/10 text-primary">Chaos Mesh Integration</span>
-        <span class="px-4 py-2 rounded-lg text-sm border border-primary/30 bg-primary/10 text-primary">Real-time Energy Metrics</span>
-        <span class="px-4 py-2 rounded-lg text-sm border border-primary/30 bg-primary/10 text-primary">Dynamic Thresholds</span>
-        <span class="px-4 py-2 rounded-lg text-sm border border-primary/30 bg-primary/10 text-primary">Adaptive Scrape Control</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Technology Section *************** -->
-
-  <section id="technology" class="py-16 md:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center dark:text-gray-200">Technology Stack</h2>
-      <p class="text-muted text-lg mb-12 text-center max-w-2xl mx-auto dark:text-slate-300">
-        Full-stack: eBPF telemetry → Kepler energy measurement → LightGBM prediction → MPC control.
-      </p>
-
-      <!-- Tech grid -->
-      <div class="grid md:grid-cols-2 gap-6 mb-12">
-        <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-          <h3 class="text-primary font-semibold mb-2">Telemetry</h3>
-          <p class="text-gray-600 dark:text-gray-400">eBPF, Kepler, Prometheus, OpenTelemetry</p>
-        </div>
-        <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-          <h3 class="text-primary font-semibold mb-2">ML Models</h3>
-          <p class="text-gray-600 dark:text-gray-400">LightGBM, XGBoost, LSTM, SGD Online</p>
-        </div>
-        <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-          <h3 class="text-primary font-semibold mb-2">Orchestration</h3>
-          <p class="text-gray-600 dark:text-gray-400">Kubernetes, Slurm, MPI, OpenShift, Terraform</p>
-        </div>
-        <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-          <h3 class="text-primary font-semibold mb-2">Cloud</h3>
-          <p class="text-gray-600 dark:text-gray-400">Azure, GCP, AWS, OpenStack, Oracle Cloud</p>
-        </div>
-      </div>
-
-      <!-- Thesis figures -->
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700">
-          <img src="/img/thesis/fig3_2_top20_mi.png" alt="Feature Importance" class="w-full" />
-          <div class="p-4">
-            <p class="text-sm text-gray-600 dark:text-gray-400">Feature importance analysis — top 20 metrics for stability prediction</p>
-          </div>
-        </div>
-        <div class="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700">
-          <img src="/img/thesis/fig3_3_shap.png" alt="SHAP Analysis" class="w-full" />
-          <div class="p-4">
-            <p class="text-sm text-gray-600 dark:text-gray-400">SHAP values — interpretable model predictions</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Results Section *************** -->
-
-  <section id="results" class="py-16 md:py-20 bg-gray-50 dark:bg-gray-900">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center dark:text-gray-200">Results</h2>
-      <p class="text-muted text-lg mb-12 text-center max-w-2xl mx-auto dark:text-slate-300">
-        Empirical validation: LightGBM wins on accuracy, speed, and energy footprint.
-      </p>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700">
-          <img src="/img/thesis/fig3_4_stability_timeline.png" alt="Stability Timeline" class="w-full" />
-          <div class="p-4">
-            <p class="text-gray-900 dark:text-gray-100 font-medium">Stability Timeline</p>
-            <p class="text-sm text-gray-600 dark:text-gray-400">Adaptive scaling maintains stability during workload transitions</p>
-          </div>
-        </div>
-        <div class="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700">
-          <img src="/img/thesis/fig3_5_detection_delay.png" alt="Detection Delay" class="w-full" />
-          <div class="p-4">
-            <p class="text-gray-900 dark:text-gray-100 font-medium">Detection Delay</p>
-            <p class="text-sm text-gray-600 dark:text-gray-400">Fault detection delays under 5% vs. static configurations</p>
-          </div>
-        </div>
-        <div class="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700">
-          <img src="/img/thesis/summary_model_comparison.png" alt="Model Comparison" class="w-full" />
-          <div class="p-4">
-            <p class="text-gray-900 dark:text-gray-100 font-medium">Model Comparison</p>
-            <p class="text-sm text-gray-600 dark:text-gray-400">LightGBM: 10x better RMSE than baselines, 2x faster than LSTM</p>
-          </div>
-        </div>
-        <div class="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700">
-          <img src="/img/thesis/exp2_roc_curves.png" alt="ROC Curves" class="w-full" />
-          <div class="p-4">
-            <p class="text-gray-900 dark:text-gray-100 font-medium">ROC Curves</p>
-            <p class="text-sm text-gray-600 dark:text-gray-400">~4ms inference latency — suitable for real-time control loops</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Market Section *************** -->
-
-  <section id="market" class="py-16 md:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center dark:text-gray-200">Market Opportunity</h2>
-      <p class="text-muted text-lg mb-12 text-center max-w-2xl mx-auto dark:text-slate-300">
-        Two revenue streams: direct data center savings + energy utility SaaS.
-      </p>
-
-      <!-- Market segments -->
-      <div class="grid md:grid-cols-2 gap-8 mb-12">
-        <div class="p-8 rounded-lg border border-gray-200 dark:border-gray-700 text-center">
-          <h3 class="text-gray-900 dark:text-gray-100 text-xl font-semibold mb-4">Data Centers</h3>
-          <div class="text-4xl font-bold text-primary mb-2">€500K–€5M</div>
-          <p class="text-gray-600 dark:text-gray-400 mb-4">annual energy costs per mid-size facility</p>
-          <div class="text-green-500 font-medium">15–30% savings → €75K–€1.5M/customer</div>
-        </div>
-        <div class="p-8 rounded-lg border border-gray-200 dark:border-gray-700 text-center">
-          <h3 class="text-gray-900 dark:text-gray-100 text-xl font-semibold mb-4">Energy Utilities</h3>
-          <div class="text-4xl font-bold text-primary mb-2">B2B2B SaaS</div>
-          <p class="text-gray-600 dark:text-gray-400 mb-4">Predictive load forecasting for grid management</p>
-          <div class="text-green-500 font-medium">Larger contract values, recurring revenue</div>
-        </div>
-      </div>
-
-      <!-- ARR projection -->
-      <div class="grid md:grid-cols-2 gap-8 mb-12">
-        <div class="p-8 rounded-lg border border-gray-200 dark:border-gray-700 text-center">
-          <div class="text-4xl font-bold text-green-500 mb-2">€37.5K–€3M</div>
-          <p class="text-gray-600 dark:text-gray-400">ARR potential by Year 2 (5–10 customers)</p>
-        </div>
-        <div class="p-8 rounded-lg border border-gray-200 dark:border-gray-700 text-center">
-          <div class="text-4xl font-bold text-green-500 mb-2">10–20%</div>
-          <p class="text-gray-600 dark:text-gray-400">of customer savings = ARAX revenue</p>
-        </div>
-      </div>
-
-      <!-- Market drivers -->
-      <div class="flex flex-wrap gap-3 justify-center">
-        <span class="px-4 py-2 rounded-lg text-sm border border-primary/30 bg-primary/10 text-primary">EU Green Deal</span>
-        <span class="px-4 py-2 rounded-lg text-sm border border-primary/30 bg-primary/10 text-primary">Energy Efficiency Directive</span>
-        <span class="px-4 py-2 rounded-lg text-sm border border-primary/30 bg-primary/10 text-primary">AI Infrastructure Boom</span>
-        <span class="px-4 py-2 rounded-lg text-sm border border-primary/30 bg-primary/10 text-primary">ESG Requirements</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Traction Section *************** -->
-
-  <section id="traction" class="py-16 md:py-20 bg-gray-50 dark:bg-gray-900">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center dark:text-gray-200">Traction</h2>
-      <p class="text-muted text-lg mb-12 text-center max-w-2xl mx-auto dark:text-slate-300">
-        Real validation from day one.
-      </p>
-
-      <!-- Timeline -->
-      <div class="grid md:grid-cols-2 gap-6 mb-12">
-        <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-          <div class="text-primary font-semibold text-sm mb-2">Dec 2025</div>
-          <p class="text-gray-900 dark:text-gray-100 font-medium">Accepted into <strong>INiTS ScaleUp Program</strong></p>
-          <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">Vienna's premier high-tech incubator</p>
-        </div>
-        <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-          <div class="text-primary font-semibold text-sm mb-2">2026</div>
-          <p class="text-gray-900 dark:text-gray-100 font-medium"><strong>AWS First Incubator</strong> — pitch submitted</p>
-          <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">Infrastructure credits & mentorship</p>
-        </div>
-        <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-          <div class="text-primary font-semibold text-sm mb-2">TRL 6</div>
-          <p class="text-gray-900 dark:text-gray-100 font-medium">Technology demonstrated in relevant environment</p>
-          <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">Validated on real Kubernetes clusters</p>
-        </div>
-        <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-          <div class="text-primary font-semibold text-sm mb-2">R&D</div>
-          <p class="text-gray-900 dark:text-gray-100 font-medium">Master's thesis = direct R&D pipeline</p>
-          <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">FH Technikum Wien, MSc Data Science</p>
-        </div>
-      </div>
-
-      <!-- YouTube -->
-      <div class="text-center">
-        <p class="text-gray-600 dark:text-gray-400 mb-4">Watch our pitch:</p>
-        <a href="https://www.youtube.com/@AraX-Labs" target="_blank" class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white px-6 py-3 rounded-lg font-medium transition-colors">
-          <span>▶</span> @AraX-Labs on YouTube
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Team Section *************** -->
-
-  <section id="team" class="py-16 md:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center dark:text-gray-200">Team</h2>
-      <p class="text-muted text-lg mb-12 text-center max-w-2xl mx-auto dark:text-slate-300">
-        Unique combination of energy domain expertise, cloud infrastructure, and AI/ML.
-      </p>
-
-      <div class="p-8 md:p-12 rounded-lg border border-gray-200 dark:border-gray-700">
-        <div class="grid md:grid-cols-2 gap-12">
-          <!-- Left: Info -->
-          <div>
-            <h3 class="text-2xl text-gray-900 dark:text-gray-100 font-bold mb-2">Arash Javan Mojarad</h3>
-            <p class="text-primary text-lg mb-6">Founder & CTO</p>
-            <ul class="space-y-3 text-gray-600 dark:text-gray-400">
-              <li class="flex items-start gap-3">
-                <span class="text-primary mt-1">→</span>
-                <span>MSc Electrical Engineering (Energy Systems)</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-primary mt-1">→</span>
-                <span>MSc Data Science — FH Technikum Wien</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-primary mt-1">→</span>
-                <span>Platform Engineer — TU Wien VSC (MUSICA Supercomputer)</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-primary mt-1">→</span>
-                <span>95+ certifications (Azure, Red Hat, LPIC-1, Oracle, IBM)</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Right: Venn diagram -->
-          <div>
-            <h4 class="text-primary font-semibold mb-6">Unique Positioning</h4>
-            <div class="grid grid-cols-3 gap-3 mb-6">
-              <div class="p-4 rounded-lg border border-gray-200 dark:border-gray-700 text-center">
-                <p class="text-primary font-semibold text-sm">Energy Systems</p>
-              </div>
-              <div class="p-4 rounded-lg border border-gray-200 dark:border-gray-700 text-center">
-                <p class="text-primary font-semibold text-sm">MLOps</p>
-              </div>
-              <div class="p-4 rounded-lg border border-gray-200 dark:border-gray-700 text-center">
-                <p class="text-primary font-semibold text-sm">Distributed Systems</p>
-              </div>
-            </div>
-            <p class="text-gray-600 dark:text-gray-400 italic">Most tools optimize one. ARAX connects all three.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Widget *************** -->
-
-  <Contact
-    id="contact"
-    title="Get in Touch"
-    subtitle="Open to investors, grants, pilots, and partnerships."
-    inputs={[
-      { name: 'name', label: 'Your Name', placeholder: 'Your Name', type: 'text' },
-      { name: 'email', label: 'Your Email', placeholder: 'your@email.com', type: 'email' },
-    ]}
-    textarea={{ name: 'message', label: 'Your Message', placeholder: 'Your Message', rows: 4 }}
-    button="Send Message"
-  />
-
-  <!-- CallToAction Widget *********** -->
-
-  <CallToAction
-    actions={[
       {
-        variant: 'primary',
-        text: 'Contact Us',
+        variant: 'secondary',
+        text: 'View Pitch Deck',
+        href: '/pitch-deck',
+        icon: 'tabler:presentation',
+      },
+      {
+        variant: 'secondary',
+        text: 'Partner With Us',
         href: '#contact',
         icon: 'tabler:mail',
       },
     ]}
   >
     <Fragment slot="title">
-      Ready to reduce your energy costs?
+      <span class="text-white dark:text-white">Power Saver Mode</span><br />
+      <span class="text-primary">for AI &amp; HPC Data Centers.</span>
     </Fragment>
 
     <Fragment slot="subtitle">
-      Open to investors, grants, pilots, and partnerships.
+      Every smartphone and laptop dims background work when idle. Data centers still run monitoring and headroom at
+      100% around the clock. ARAX LABS brings adaptive, energy-aware control without giving up operational visibility.
     </Fragment>
-  </CallToAction>
-</Layout>
+  </Hero>
 
-<script>
-  document.querySelectorAll('img[onerror]').forEach(img => {
-    img.addEventListener('error', function() {
-      this.style.display = 'none';
-      const fallback = this.nextElementSibling;
-      if (fallback) fallback.style.display = 'flex';
-    });
-  });
-</script>
+  <!-- Interactive WebGPU Demo Section -->
+  <section id="demo" class="pb-16 md:pb-20 pt-2">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <WebGPUPowerSaver />
+      <p class="text-center text-sm text-muted dark:text-slate-400 mt-4 max-w-2xl mx-auto">
+        Toggle between permanent 24/7 fixed headroom and adaptive Power Saver Mode to see how infrastructure envelope
+        and telemetry intensity track real workload demand in real time.
+      </p>
+    </div>
+  </section>
+
+  <!-- Problem Section -->
+  <section id="problem" class="py-16 md:py-20 bg-gray-50 dark:bg-slate-900/40 border-t border-gray-200 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-primary mb-2">01 · The Problem</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 dark:text-white">
+          Grid capacity is years away, yet clusters waste power today.
+        </h2>
+        <p class="text-muted text-lg dark:text-slate-300">
+          European 100MW+ grid connection queues span years (AVK European Data Centre Power Review 2026–2027), while
+          existing compute runs at fixed 24/7 monitoring intensity and price-blind schedules.
+        </p>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-700 bg-[#030620] p-2 sm:p-4 mb-10 shadow-lg">
+        <picture>
+          <source srcset="/img/animations/anim_01_power_saver.webp" type="image/webp" />
+          <img
+            src="/img/animations/anim_01_power_saver.gif"
+            alt="Smartphone Power Saver Mode compared against a 100MW data center running at permanent 24/7 headroom"
+            class="w-full h-auto rounded-xl"
+            loading="eager"
+          />
+        </picture>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="p-6 sm:p-8 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#101828]">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="p-2.5 rounded-lg bg-primary/10 text-primary">
+              <Icon name="tabler:activity" class="w-6 h-6" />
+            </div>
+            <h3 class="text-gray-900 dark:text-white text-xl font-semibold">Always-On Watchers &amp; Idle Headroom</h3>
+          </div>
+          <ul class="space-y-3 text-gray-600 dark:text-slate-300 text-sm sm:text-base">
+            <li class="flex items-start gap-2.5">
+              <Icon name="tabler:arrow-right" class="w-4 h-4 text-primary shrink-0 mt-1" />
+              <span>Static observability agents scrape at peak frequency even when clusters sit quiet.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <Icon name="tabler:arrow-right" class="w-4 h-4 text-primary shrink-0 mt-1" />
+              <span>Reactive thresholds fire after instability arrives instead of forecasting risk early.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <Icon name="tabler:arrow-right" class="w-4 h-4 text-primary shrink-0 mt-1" />
+              <span>Operators pay the total facility bill without per-job cost clarity in euros.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="p-6 sm:p-8 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#101828]">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="p-2.5 rounded-lg bg-amber-500/15 text-amber-400">
+              <Icon name="tabler:bolt" class="w-6 h-6" />
+            </div>
+            <h3 class="text-gray-900 dark:text-white text-xl font-semibold">Grid Bottlenecks &amp; Price Blindness</h3>
+          </div>
+          <ul class="space-y-3 text-gray-600 dark:text-slate-300 text-sm sm:text-base">
+            <li class="flex items-start gap-2.5">
+              <Icon name="tabler:arrow-right" class="w-4 h-4 text-amber-400 shrink-0 mt-1" />
+              <span>Waiting years for grid expansion makes unlocking existing headroom urgent.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <Icon name="tabler:arrow-right" class="w-4 h-4 text-amber-400 shrink-0 mt-1" />
+              <span>Flexible batch and AI jobs frequently run through peak-price hours by default.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <Icon name="tabler:arrow-right" class="w-4 h-4 text-amber-400 shrink-0 mt-1" />
+              <span>Grid operators lack privacy-safe flexibility signals from large compute loads.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution Section -->
+  <section id="solution" class="py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-2">02 · How It Works</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 dark:text-white">
+          Same operational eyes. Smaller energy footprint.
+        </h2>
+        <p class="text-muted text-lg dark:text-slate-300">
+          ARAX builds a lightweight software control loop that weighs what visibility actually costs, dials sampling up
+          around instability, and translates cluster behavior into verified euro accounting.
+        </p>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-700 bg-[#030620] p-2 sm:p-4 mb-10 shadow-lg">
+        <picture>
+          <source srcset="/img/animations/anim_02_arax_control_loop.webp" type="image/webp" />
+          <img
+            src="/img/animations/anim_02_arax_control_loop.gif"
+            alt="ARAX 4-step closed loop: Forecast, Price, Act Safely, Verify euros"
+            class="w-full h-auto rounded-xl"
+            loading="lazy"
+          />
+        </picture>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mb-8">
+        <div class="p-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#101828]">
+          <div class="w-11 h-11 rounded-lg bg-teal-500/15 text-teal-400 flex items-center justify-center mb-4">
+            <Icon name="tabler:radar" class="w-6 h-6" />
+          </div>
+          <h3 class="text-gray-900 dark:text-white text-lg font-semibold mb-2">Adaptive Awareness</h3>
+          <p class="text-gray-600 dark:text-slate-300 text-sm">
+            Steps down background monitoring during calm periods and captures full detail the moment workload risk rises.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#101828]">
+          <div class="w-11 h-11 rounded-lg bg-primary/15 text-primary flex items-center justify-center mb-4">
+            <Icon name="tabler:shield-check" class="w-6 h-6" />
+          </div>
+          <h3 class="text-gray-900 dark:text-white text-lg font-semibold mb-2">Human-Gated Safety</h3>
+          <p class="text-gray-600 dark:text-slate-300 text-sm">
+            Zero-reload adjustments with rollback bounds and operator approval gates — no risky blind automation.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#101828]">
+          <div class="w-11 h-11 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4">
+            <Icon name="tabler:coin-euro" class="w-6 h-6" />
+          </div>
+          <h3 class="text-gray-900 dark:text-white text-lg font-semibold mb-2">Per-Job Cost Visibility</h3>
+          <p class="text-gray-600 dark:text-slate-300 text-sm">
+            Connects infrastructure behavior directly to measured euro expenditure so savings are auditable, not guessed.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-center text-sm text-muted dark:text-slate-400">
+        We keep our public pages focused on outcomes and visual clarity — detailed technical architecture and pilot
+        benchmarks are shared directly in private partner sessions.
+      </p>
+    </div>
+  </section>
+
+  <!-- Commercial Model & Roadmap Section -->
+  <section id="roadmap" class="py-16 md:py-20 bg-gray-50 dark:bg-slate-900/40 border-y border-gray-200 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-primary mb-2">03 · Value Trajectory &amp; Roadmap</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 dark:text-white">
+          Start with verified savings. Grow into grid flexibility.
+        </h2>
+        <p class="text-muted text-lg dark:text-slate-300">
+          Phase 1 deploys with zero upfront risk via Shared Energy Savings. Phases 2 and 3 are roadmap steps built once
+          hardware-metered pilot baselines are proven.
+        </p>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-700 bg-[#030620] p-2 sm:p-4 mb-10 shadow-lg">
+        <picture>
+          <source srcset="/img/animations/anim_03_grid_asset_evolution.webp" type="image/webp" />
+          <img
+            src="/img/animations/anim_03_grid_asset_evolution.gif"
+            alt="Three-phase ARAX trajectory from Phase 1 cluster efficiency to Phase 2 scheduling and Phase 3 utility Grid-SaaS roadmap"
+            class="w-full h-auto rounded-xl"
+            loading="lazy"
+          />
+        </picture>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-xl border-2 border-emerald-500/50 bg-white dark:bg-[#101828]">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 mb-3">
+            Phase 1 · Current Focus
+          </span>
+          <h3 class="text-gray-900 dark:text-white text-xl font-semibold mb-2">Shared Energy Savings</h3>
+          <p class="text-gray-600 dark:text-slate-300 text-sm leading-relaxed">
+            Adaptive observability overhead control and per-job euro tracking. Designed around a 10–20% share of verified
+            measured savings against a partner&apos;s own baseline — no fixed fee before value is shown.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#101828]">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/15 text-primary mb-3">
+            Phase 2 · Roadmap
+          </span>
+          <h3 class="text-gray-900 dark:text-white text-xl font-semibold mb-2">Price-Aware Scheduling</h3>
+          <p class="text-gray-600 dark:text-slate-300 text-sm leading-relaxed">
+            Shift deferrable AI training and batch queues toward lower-tariff and cleaner electricity windows while
+            respecting job SLAs and deadlines.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#101828]">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 mb-3">
+            Phase 3 · Roadmap
+          </span>
+          <h3 class="text-gray-900 dark:text-white text-xl font-semibold mb-2">Grid-SaaS for Utilities</h3>
+          <p class="text-gray-600 dark:text-slate-300 text-sm leading-relaxed">
+            Privacy-safe load flexibility forecasts that help utilities and grid aggregators manage AI-era congestion
+            without exposing sensitive tenant workloads.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pilots & Honest Status Section -->
+  <section id="pilots" class="py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-2">04 · Current Status</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 dark:text-white">
+          Where ARAX LABS stands right now.
+        </h2>
+        <p class="text-muted text-lg dark:text-slate-300">
+          Transparent pre-founding progress from Vienna — focused on physical metering, grant applications, and first
+          design-partner pilots.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mb-10">
+        <div class="p-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#101828]">
+          <div class="flex items-center gap-3 mb-2">
+            <Icon name="tabler:building-community" class="w-5 h-5 text-primary" />
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">INiTS Pre-Qualification</span>
+          </div>
+          <p class="text-gray-900 dark:text-white font-semibold mb-1">Applied · Pre-Qualification Track (Vienna)</p>
+          <p class="text-gray-600 dark:text-slate-300 text-sm">
+            Engaged with Vienna&apos;s high-tech incubator pre-qualification process while preparing formal incorporation and
+            early pilot agreements.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#101828]">
+          <div class="flex items-center gap-3 mb-2">
+            <Icon name="tabler:award" class="w-5 h-5 text-amber-400" />
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Public Grant Pipeline</span>
+          </div>
+          <p class="text-gray-900 dark:text-white font-semibold mb-1">aws First Incubator (Call #3) &amp; FFG</p>
+          <p class="text-gray-600 dark:text-slate-300 text-sm">
+            Preparing Austrian startup and R&amp;D grant submissions to fund physical power-meter validation and field
+            pilots.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#101828]">
+          <div class="flex items-center gap-3 mb-2">
+            <Icon name="tabler:flask" class="w-5 h-5 text-teal-400" />
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Ongoing R&amp;D</span>
+          </div>
+          <p class="text-gray-900 dark:text-white font-semibold mb-1">Applied Master&apos;s Research (In Progress)</p>
+          <p class="text-gray-600 dark:text-slate-300 text-sm">
+            Ongoing MSc Data Science research at FH Technikum Wien quantifying observability compute overhead before
+            publishing customer savings numbers.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#101828]">
+          <div class="flex items-center gap-3 mb-2">
+            <Icon name="tabler:server-2" class="w-5 h-5 text-emerald-400" />
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Design-Partner Pilots</span>
+          </div>
+          <p class="text-gray-900 dark:text-white font-semibold mb-1">Open for First 3 Infrastructure Partners</p>
+          <p class="text-gray-600 dark:text-slate-300 text-sm">
+            Offering free 2-week observability and cluster waste assessments under NDA, transitioning only into Shared
+            Energy Savings once measured.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="https://www.youtube.com/@AraX-Labs"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white px-5 py-2.5 rounded-full font-medium transition-colors"
+        >
+          <Icon name="tabler:brand-youtube" class="w-5 h-5" />
+          <span>@AraX-Labs on YouTube</span>
+        </a>
+        <a
+          href="https://github.com/6arash6"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary py-2.5 px-5 text-sm"
+        >
+          <Icon name="tabler:brand-github" class="w-4 h-4 mr-2" />
+          <span>GitHub</span>
+        </a>
+        <a
+          href="https://www.linkedin.com/company/araxai"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary py-2.5 px-5 text-sm"
+        >
+          <Icon name="tabler:brand-linkedin" class="w-4 h-4 mr-2" />
+          <span>AraX on LinkedIn</span>
+        </a>
+        <a href="/supporters" class="btn-secondary py-2.5 px-5 text-sm">
+          <span>Ecosystem &amp; Roadmap →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team" class="py-16 md:py-20 bg-gray-50 dark:bg-slate-900/40 border-t border-gray-200 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-primary mb-2">05 · Founder</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 dark:text-white">Built at the intersection of power and compute.</h2>
+        <p class="text-muted text-lg dark:text-slate-300">
+          Combining electrical energy systems training with distributed infrastructure and applied data science.
+        </p>
+      </div>
+
+      <div class="p-8 md:p-10 rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#101828]">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h3 class="text-2xl text-gray-900 dark:text-white font-bold mb-1">Arash Javan Mojarad</h3>
+            <p class="text-primary font-semibold mb-6">Founder · Vienna, Austria</p>
+            <ul class="space-y-3 text-gray-600 dark:text-slate-300">
+              <li class="flex items-start gap-3">
+                <Icon name="tabler:check" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <span>MSc Electrical Engineering (Energy Systems)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <Icon name="tabler:check" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <span>MSc Data Science — FH Technikum Wien (in progress)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <Icon name="tabler:check" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <span>Engineering focus spanning cloud platforms, cluster observability, and energy efficiency</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <Icon name="tabler:check" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <span>Actively seeking a commercial / CEO-track co-founder in Vienna</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-primary mb-4">Domain Bridge</p>
+            <div class="grid grid-cols-3 gap-3 mb-5">
+              <div class="p-4 rounded-xl border border-teal-500/40 bg-teal-500/10 text-center">
+                <p class="text-teal-300 font-semibold text-sm">Energy Systems</p>
+              </div>
+              <div class="p-4 rounded-xl border border-primary/40 bg-primary/10 text-center">
+                <p class="text-blue-300 font-semibold text-sm">MLOps</p>
+              </div>
+              <div class="p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-center">
+                <p class="text-emerald-300 font-semibold text-sm">Distributed Systems</p>
+              </div>
+            </div>
+            <p class="text-gray-600 dark:text-slate-300 text-sm leading-relaxed">
+              Energy teams understand megawatts and tariffs; infrastructure teams understand clusters and SLAs. ARAX LABS
+              connects both sides in one verified control loop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <Contact
+    id="contact"
+    title="Partner With Us"
+    subtitle="Open to infrastructure pilot partners, deep-tech grants, and a business co-founder in Vienna."
+    inputs={[
+      { name: 'name', label: 'Your Name', placeholder: 'Your Name', type: 'text' },
+      { name: 'email', label: 'Your Email', placeholder: 'your@email.com', type: 'email' },
+    ]}
+    textarea={{ name: 'message', label: 'Your Message', placeholder: 'Tell us about your cluster, pilot, or collaboration idea...', rows: 4 }}
+    button="Send Message"
+  />
+</Layout>

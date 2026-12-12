@@ -1,0 +1,470 @@
+---
+// Interactive WebGPU shader with automatic Canvas 2D fallback and ClientRouter lifecycle safety.
+---
+
+<div class="arax-webgpu-panel">
+  <div class="arax-webgpu-topbar">
+    <div class="arax-webgpu-title-group">
+      <span class="arax-webgpu-kicker">ARAX LABS · Interactive Power Saver Simulation</span>
+      <span class="arax-webgpu-title">Cluster Power Envelope &amp; Adaptive Telemetry</span>
+    </div>
+    <div class="arax-webgpu-controls">
+      <span id="araxRendererBadge" class="arax-webgpu-badge">Initializing...</span>
+      <button id="araxToggleBtn" class="arax-webgpu-toggle" type="button" aria-pressed="true">
+        ARAX Power Saver: ON
+      </button>
+    </div>
+  </div>
+  <div class="arax-webgpu-canvas-wrap">
+    <canvas id="araxGpuCanvas" width="1080" height="380"></canvas>
+    <div class="arax-webgpu-hud">
+      <span id="araxStatusLeft" class="arax-webgpu-hud-pill">Adaptive Telemetry · Power Tracks Real Demand</span>
+      <span id="araxStatusRight" class="arax-webgpu-hud-pill">Zero-Reload Control · Verified € Visibility</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .arax-webgpu-panel {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    background: #101828;
+    border: 1px solid #364153;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    color: #e5ecf6;
+  }
+
+  .arax-webgpu-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid #364153;
+    background: #0f172b;
+  }
+
+  .arax-webgpu-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-align: left;
+  }
+
+  .arax-webgpu-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #59b8ff;
+  }
+
+  .arax-webgpu-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .arax-webgpu-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .arax-webgpu-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid #364153;
+    background: #1d293d;
+    color: #99a1af;
+    white-space: nowrap;
+  }
+
+  .arax-webgpu-badge.gpu {
+    color: #00c950;
+    border-color: rgba(0, 201, 80, 0.45);
+  }
+
+  .arax-webgpu-toggle {
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid #00c950;
+    background: rgba(0, 201, 80, 0.14);
+    color: #00c950;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .arax-webgpu-toggle:hover {
+    background: rgba(0, 201, 80, 0.24);
+  }
+
+  .arax-webgpu-toggle.off {
+    border-color: #fe9a00;
+    background: rgba(254, 154, 0, 0.14);
+    color: #fe9a00;
+  }
+
+  .arax-webgpu-toggle.off:hover {
+    background: rgba(254, 154, 0, 0.24);
+  }
+
+  .arax-webgpu-canvas-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1080 / 380;
+    min-height: 220px;
+    background: #030620;
+  }
+
+  .arax-webgpu-canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .arax-webgpu-hud {
+    position: absolute;
+    left: 16px;
+    bottom: 12px;
+    right: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .arax-webgpu-hud-pill {
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: rgba(15, 23, 43, 0.88);
+    border: 1px solid #364153;
+    color: #e5ecf6;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const KEY = '__araxWebgpuDemo';
+
+    function teardown() {
+      const state = window[KEY];
+      if (!state) return;
+      state.disposed = true;
+      if (state.rafId !== null) {
+        cancelAnimationFrame(state.rafId);
+      }
+      if (state.abortController) {
+        state.abortController.abort();
+      }
+      window[KEY] = null;
+    }
+
+    function demandWave(x, t) {
+      return (
+        0.36 +
+        0.16 * Math.sin(x * 5.2 - t * 1.45) +
+        0.09 * Math.sin(x * 11.4 - t * 2.1 + 0.8) +
+        0.05 * Math.cos(x * 19.0 - t * 0.9)
+      );
+    }
+
+    const WGSL = `
+      struct Uniforms {
+        time: f32,
+        saver: f32,
+        aspect: f32,
+        _pad: f32,
+      };
+      @group(0) @binding(0) var<uniform> u: Uniforms;
+
+      struct VSOut {
+        @builtin(position) pos: vec4<f32>,
+        @location(0) uv: vec2<f32>,
+      };
+
+      @vertex
+      fn vs_main(@builtin(vertex_index) vid: u32) -> VSOut {
+        var pts = array<vec2<f32>, 6>(
+          vec2<f32>(-1.0, -1.0), vec2<f32>(1.0, -1.0), vec2<f32>(-1.0, 1.0),
+          vec2<f32>(-1.0, 1.0),  vec2<f32>(1.0, -1.0), vec2<f32>(1.0, 1.0)
+        );
+        var out: VSOut;
+        out.pos = vec4<f32>(pts[vid], 0.0, 1.0);
+        out.uv = pts[vid] * 0.5 + vec2<f32>(0.5, 0.5);
+        return out;
+      }
+
+      fn demand(x: f32, t: f32) -> f32 {
+        return 0.36
+          + 0.16 * sin(x * 5.2 - t * 1.45)
+          + 0.09 * sin(x * 11.4 - t * 2.1 + 0.8)
+          + 0.05 * cos(x * 19.0 - t * 0.9);
+      }
+
+      @fragment
+      fn fs_main(in: VSOut) -> @location(0) vec4<f32> {
+        let uv = in.uv;
+        var col = vec3<f32>(0.012, 0.024, 0.125);
+
+        let gx = abs(fract(uv.x * 12.0) - 0.5);
+        let gy = abs(fract(uv.y * 6.0) - 0.5);
+        if (gx > 0.488 || gy > 0.488) {
+          col += vec3<f32>(0.025, 0.045, 0.085);
+        }
+
+        let glowDist = length((uv - vec2<f32>(0.72, 0.55)) * vec2<f32>(u.aspect, 1.0));
+        col += vec3<f32>(0.004, 0.08, 0.24) * exp(-glowDist * 2.2);
+
+        let d = demand(uv.x, u.time);
+        let fixedCap = 0.78;
+        let adaptiveEnv = d + 0.055;
+        let activeCeil = mix(fixedCap, adaptiveEnv, u.saver);
+
+        if (uv.y > d && uv.y < fixedCap) {
+          let wasteMix = mix(
+            vec3<f32>(0.996, 0.604, 0.0),
+            vec3<f32>(0.0, 0.788, 0.314),
+            u.saver
+          );
+          let alpha = mix(0.22, 0.10, u.saver);
+          col = mix(col, wasteMix, alpha);
+        }
+
+        if (uv.y < d && uv.y > 0.08) {
+          col = mix(col, vec3<f32>(0.004, 0.380, 0.937), 0.18);
+        }
+
+        let distDemand = abs(uv.y - d);
+        col += vec3<f32>(0.08, 0.50, 1.0) * smoothstep(0.012, 0.0, distDemand);
+
+        let lineCol = mix(vec3<f32>(0.996, 0.604, 0.0), vec3<f32>(0.0, 0.85, 0.36), u.saver);
+        let dash = mix(step(0.45, fract(uv.x * 28.0)), 1.0, u.saver);
+        let distEnv = abs(uv.y - activeCeil);
+        col += lineCol * smoothstep(0.012, 0.0, distEnv) * (0.35 + 0.65 * dash);
+
+        let sampleCount = mix(14.0, 24.0, 1.0 - u.saver);
+        let sampleX = floor(uv.x * sampleCount + 0.5) / sampleCount;
+        let sy = demand(sampleX, u.time);
+        let pDist = length((uv - vec2<f32>(sampleX, sy)) * vec2<f32>(u.aspect, 1.0));
+        let pulseGlow = smoothstep(0.022, 0.004, pDist);
+        col += mix(vec3<f32>(0.996, 0.604, 0.0), vec3<f32>(0.05, 0.92, 0.45), u.saver) * pulseGlow * 0.85;
+
+        return vec4<f32>(col, 1.0);
+      }
+    `;
+
+    function initDemo() {
+      teardown();
+
+      const canvas = document.getElementById('araxGpuCanvas');
+      const badge = document.getElementById('araxRendererBadge');
+      const toggleBtn = document.getElementById('araxToggleBtn');
+      const statusLeft = document.getElementById('araxStatusLeft');
+      if (!canvas || !badge || !toggleBtn || !statusLeft) return;
+
+      const abortController = new AbortController();
+      const state = {
+        disposed: false,
+        rafId: null,
+        abortController,
+        targetSaver: 1.0,
+        currentSaver: 1.0,
+      };
+      window[KEY] = state;
+
+      toggleBtn.addEventListener(
+        'click',
+        () => {
+          state.targetSaver = state.targetSaver > 0.5 ? 0.0 : 1.0;
+          const isOn = state.targetSaver > 0.5;
+          toggleBtn.textContent = isOn ? 'ARAX Power Saver: ON' : 'ARAX Power Saver: OFF (24/7 Fixed)';
+          toggleBtn.setAttribute('aria-pressed', String(isOn));
+          toggleBtn.classList.toggle('off', !isOn);
+          statusLeft.textContent = isOn
+            ? 'Adaptive Telemetry · Power Tracks Real Demand'
+            : 'Fixed 24/7 Scraping · Static Headroom Waste';
+        },
+        { signal: abortController.signal }
+      );
+
+      async function tryWebGPU() {
+        if (!navigator.gpu) return false;
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter || state.disposed) return false;
+
+        const device = await adapter.requestDevice();
+        if (state.disposed) return true;
+
+        const ctx = canvas.getContext('webgpu');
+        if (!ctx) return false;
+
+        const format = navigator.gpu.getPreferredCanvasFormat();
+        ctx.configure({ device, format, alphaMode: 'opaque' });
+
+        const module = device.createShaderModule({ code: WGSL });
+        const pipeline = device.createRenderPipeline({
+          layout: 'auto',
+          vertex: { module, entryPoint: 'vs_main' },
+          fragment: { module, entryPoint: 'fs_main', targets: [{ format }] },
+          primitive: { topology: 'triangle-list' },
+        });
+
+        const uniformBuf = device.createBuffer({
+          size: 16,
+          usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
+        });
+        const bindGroup = device.createBindGroup({
+          layout: pipeline.getBindGroupLayout(0),
+          entries: [{ binding: 0, resource: { buffer: uniformBuf } }],
+        });
+
+        badge.textContent = 'WebGPU 60fps';
+        badge.classList.add('gpu');
+
+        const start = performance.now();
+        function frame(now) {
+          if (state.disposed) return;
+          state.currentSaver += (state.targetSaver - state.currentSaver) * 0.08;
+          const uData = new Float32Array([
+            (now - start) * 0.001,
+            state.currentSaver,
+            canvas.width / canvas.height,
+            0.0,
+          ]);
+          device.queue.writeBuffer(uniformBuf, 0, uData);
+
+          const encoder = device.createCommandEncoder();
+          const pass = encoder.beginRenderPass({
+            colorAttachments: [
+              {
+                view: ctx.getCurrentTexture().createView(),
+                clearValue: { r: 0.012, g: 0.024, b: 0.125, a: 1.0 },
+                loadOp: 'clear',
+                storeOp: 'store',
+              },
+            ],
+          });
+          pass.setPipeline(pipeline);
+          pass.setBindGroup(0, bindGroup);
+          pass.draw(6);
+          pass.end();
+          device.queue.submit([encoder.finish()]);
+          state.rafId = requestAnimationFrame(frame);
+        }
+        state.rafId = requestAnimationFrame(frame);
+        return true;
+      }
+
+      function initCanvas2DFallback() {
+        if (state.disposed) return;
+        badge.textContent = 'Canvas 2D';
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const w = canvas.width;
+        const h = canvas.height;
+        const start = performance.now();
+
+        function draw(now) {
+          if (state.disposed) return;
+          state.currentSaver += (state.targetSaver - state.currentSaver) * 0.08;
+          const t = (now - start) * 0.001;
+
+          ctx.fillStyle = '#030620';
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.strokeStyle = 'rgba(54, 65, 83, 0.35)';
+          ctx.lineWidth = 1;
+          for (let i = 1; i < 12; i++) {
+            ctx.beginPath();
+            ctx.moveTo((w * i) / 12, 0);
+            ctx.lineTo((w * i) / 12, h);
+            ctx.stroke();
+          }
+          for (let j = 1; j < 6; j++) {
+            ctx.beginPath();
+            ctx.moveTo(0, (h * j) / 6);
+            ctx.lineTo(w, (h * j) / 6);
+            ctx.stroke();
+          }
+
+          const fixedY = h * (1 - 0.78);
+          ctx.beginPath();
+          for (let px = 0; px <= w; px += 6) {
+            const y = h * (1 - demandWave(px / w, t));
+            if (px === 0) ctx.moveTo(px, y);
+            else ctx.lineTo(px, y);
+          }
+          ctx.lineTo(w, fixedY);
+          ctx.lineTo(0, fixedY);
+          ctx.closePath();
+          ctx.fillStyle = state.currentSaver > 0.5 ? 'rgba(0, 201, 80, 0.14)' : 'rgba(254, 154, 0, 0.22)';
+          ctx.fill();
+
+          ctx.beginPath();
+          for (let px = 0; px <= w; px += 4) {
+            const y = h * (1 - demandWave(px / w, t));
+            if (px === 0) ctx.moveTo(px, y);
+            else ctx.lineTo(px, y);
+          }
+          ctx.strokeStyle = '#0161EF';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          ctx.beginPath();
+          for (let px = 0; px <= w; px += 4) {
+            const d = demandWave(px / w, t);
+            const env = (1 - state.currentSaver) * 0.78 + state.currentSaver * (d + 0.055);
+            const y = h * (1 - env);
+            if (px === 0) ctx.moveTo(px, y);
+            else ctx.lineTo(px, y);
+          }
+          ctx.setLineDash(state.currentSaver > 0.5 ? [] : [10, 8]);
+          ctx.strokeStyle = state.currentSaver > 0.5 ? '#00C950' : '#FE9A00';
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          state.rafId = requestAnimationFrame(draw);
+        }
+        state.rafId = requestAnimationFrame(draw);
+      }
+
+      tryWebGPU()
+        .then((ok) => {
+          if (!ok && !state.disposed) initCanvas2DFallback();
+        })
+        .catch(() => {
+          if (!state.disposed) initCanvas2DFallback();
+        });
+    }
+
+    if (!window.__araxWebgpuListenersAttached) {
+      window.__araxWebgpuListenersAttached = true;
+      document.addEventListener('astro:page-load', initDemo);
+      document.addEventListener('astro:before-swap', teardown);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initDemo, { once: true });
+    } else {
+      initDemo();
+    }
+  })();
+</script>
