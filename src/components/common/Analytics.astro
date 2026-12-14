@@ -75,6 +75,33 @@ const scriptType = partytown ? 'text/partytown' : undefined;
     return val ? val.trim().slice(0, 64).toLowerCase() : 'none';
   }
 
+  function classifyChannel(referrerHost: string, utmSource: string, utmMedium: string): string {
+    if (referrerHost === 'internal') return 'internal';
+
+    const host = referrerHost.toLowerCase();
+    const src = utmSource.toLowerCase();
+    const med = utmMedium.toLowerCase();
+
+    const aiPattern = /(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|you\.com|phind\.com)/;
+    if (aiPattern.test(host) || aiPattern.test(src) || src === 'chatgpt' || src === 'perplexity' || src === 'claude') {
+      return 'ai_search';
+    }
+
+    const searchPattern = /(^|\.)(google\.|bing\.com|duckduckgo\.com|search\.yahoo\.|yahoo\.com|ecosia\.org|qwant\.com|startpage\.com|search\.brave\.com|yandex\.|baidu\.com|kagi\.com)/;
+    if (searchPattern.test(host) || med === 'organic' || med === 'search' || /^(google|bing|duckduckgo|ecosia|qwant|brave)$/.test(src)) {
+      return 'organic_search';
+    }
+
+    const socialPattern = /(^|\.)(linkedin\.com|lnkd\.in|youtube\.com|youtu\.be|github\.com|x\.com|twitter\.com|t\.co|reddit\.com|news\.ycombinator\.com|bsky\.app|threads\.net|instagram\.com|facebook\.com)/;
+    if (socialPattern.test(host) || med === 'social' || med === 'video' || /^(linkedin|youtube|github|x|twitter|reddit|hn)$/.test(src)) {
+      return 'social';
+    }
+
+    if (src !== 'none' || med !== 'none') return 'campaign';
+    if (referrerHost === 'direct') return 'direct';
+    return 'referral';
+  }
+
   function resolveCtaTarget(href: string): string | null {
     if (!href) return null;
     if (href.includes('youtube.com/@AraX-Labs')) return 'youtube';
@@ -93,12 +120,19 @@ const scriptType = partytown ? 'text/partytown' : undefined;
     window.__araxFaroLandingTracked = true;
 
     const params = new URLSearchParams(window.location.search);
+    const referrerHost = getReferrerHost(isLanding);
+    const utmSource = getUtmValue(params, 'utm_source');
+    const utmMedium = getUtmValue(params, 'utm_medium');
+    const utmCampaign = getUtmValue(params, 'utm_campaign');
+    const channel = classifyChannel(referrerHost, utmSource, utmMedium);
+
     faro.api?.pushEvent('arax_page_arrival', {
       path: window.location.pathname || '/',
-      referrer_host: getReferrerHost(isLanding),
-      utm_source: getUtmValue(params, 'utm_source'),
-      utm_medium: getUtmValue(params, 'utm_medium'),
-      utm_campaign: getUtmValue(params, 'utm_campaign'),
+      channel,
+      referrer_host: referrerHost,
+      utm_source: utmSource,
+      utm_medium: utmMedium,
+      utm_campaign: utmCampaign,
       viewport_bucket: getViewportBucket(),
       has_webgpu: String(typeof navigator !== 'undefined' && 'gpu' in navigator),
       is_landing: String(isLanding),
