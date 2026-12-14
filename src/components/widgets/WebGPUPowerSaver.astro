@@ -299,6 +299,10 @@
           statusLeft.textContent = isOn
             ? 'Adaptive Telemetry · Power Tracks Real Demand'
             : 'Fixed 24/7 Scraping · Static Headroom Waste';
+          window.__araxTrackEvent?.('arax_demo_toggle', {
+            state: isOn ? 'on' : 'off',
+            renderer: badge.classList.contains('gpu') ? 'webgpu' : 'canvas2d',
+          });
         },
         { signal: abortController.signal }
       );

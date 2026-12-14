@@ -514,10 +514,17 @@ const metadata = {
 
         if (!deck || !slides.length || !links.length) return;
 
+        let lastSlideIndex = -1;
         const setActive = (index) => {
           links.forEach((link, linkIndex) => {
             link.classList.toggle('is-active', linkIndex === index);
           });
+          if (index !== lastSlideIndex) {
+            lastSlideIndex = index;
+            window.__araxTrackEvent?.('arax_pitch_slide', {
+              slide: `slide-${index + 1}`,
+            });
+          }
         };
 
         const observer = new IntersectionObserver(

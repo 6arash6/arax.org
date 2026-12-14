@@ -19,3 +19,148 @@ const scriptType = partytown ? 'text/partytown' : undefined;
     window.gtag('config', d);
   }
 </script>
+
+<script>
+  import { faro, getWebInstrumentations, initializeFaro } from '@grafana/faro-web-sdk';
+
+  declare global {
+    interface Window {
+      __araxFaroInitialized?: boolean;
+      __araxFaroLandingTracked?: boolean;
+      __araxTrackEvent?: (name: string, attrs?: Record<string, string>) => void;
+    }
+  }
+
+  const PROD_HOSTS = new Set(['araxlabs.org', 'www.araxlabs.org']);
+  const ALLOWED_UTM = new Set(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']);
+  const FARO_COLLECTOR_URL = 'https://faro-collector-prod-eu-central-0.grafana.net/collect/dbbf7cf83e63bb1f4ab8fcfd76cbeb39';
+
+  function sanitizeUrlWithUtm(rawUrl: string): string {
+    try {
+      const parsed = new URL(rawUrl, window.location.origin);
+      const kept = new URLSearchParams();
+      ALLOWED_UTM.forEach((key) => {
+        const val = parsed.searchParams.get(key);
+        if (val) kept.set(key, val.slice(0, 80).toLowerCase());
+      });
+      const qs = kept.toString();
+      return `${parsed.origin}${parsed.pathname}${qs ? `?${qs}` : ''}`;
+    } catch {
+      return rawUrl.split('?')[0].split('#')[0];
+    }
+  }
+
+  function getReferrerHost(isLanding: boolean): string {
+    if (!isLanding) return 'internal';
+    if (!document.referrer) return 'direct';
+    try {
+      const host = new URL(document.referrer).hostname.toLowerCase();
+      if (!host) return 'direct';
+      if (PROD_HOSTS.has(host)) return 'internal';
+      return host.slice(0, 80);
+    } catch {
+      return 'direct';
+    }
+  }
+
+  function getViewportBucket(): string {
+    const w = window.innerWidth;
+    if (w < 640) return 'mobile';
+    if (w < 1024) return 'tablet';
+    return 'desktop';
+  }
+
+  function getUtmValue(params: URLSearchParams, key: string): string {
+    const val = params.get(key);
+    return val ? val.trim().slice(0, 64).toLowerCase() : 'none';
+  }
+
+  function resolveCtaTarget(href: string): string | null {
+    if (!href) return null;
+    if (href.includes('youtube.com/@AraX-Labs')) return 'youtube';
+    if (href.includes('github.com/6arash6')) return 'github';
+    if (href.includes('linkedin.com/company/araxai')) return 'linkedin_company';
+    if (href.includes('linkedin.com/in/arash-javan')) return 'linkedin_founder';
+    if (href === '/pitch-deck' || href.endsWith('/pitch-deck')) return 'pitch_deck';
+    if (href === '/supporters' || href.endsWith('/supporters')) return 'ecosystem';
+    if (href.includes('#contact')) return 'contact';
+    if (href.includes('#demo')) return 'demo';
+    return null;
+  }
+
+  function trackPageArrival(): void {
+    const isLanding = !window.__araxFaroLandingTracked;
+    window.__araxFaroLandingTracked = true;
+
+    const params = new URLSearchParams(window.location.search);
+    faro.api?.pushEvent('arax_page_arrival', {
+      path: window.location.pathname || '/',
+      referrer_host: getReferrerHost(isLanding),
+      utm_source: getUtmValue(params, 'utm_source'),
+      utm_medium: getUtmValue(params, 'utm_medium'),
+      utm_campaign: getUtmValue(params, 'utm_campaign'),
+      viewport_bucket: getViewportBucket(),
+      has_webgpu: String(typeof navigator !== 'undefined' && 'gpu' in navigator),
+      is_landing: String(isLanding),
+    });
+  }
+
+  if (typeof window !== 'undefined' && PROD_HOSTS.has(window.location.hostname) && !window.__araxFaroInitialized) {
+    window.__araxFaroInitialized = true;
+
+    initializeFaro({
+      url: FARO_COLLECTOR_URL,
+      app: {
+        name: 'araxlabs-web',
+        version: '1.0.0',
+        environment: 'production',
+      },
+      instrumentations: [
+        ...getWebInstrumentations({
+          captureConsole: false,
+        }),
+      ],
+      beforeSend: (item) => {
+        if (item.meta?.page?.url) {
+          item.meta.page.url = sanitizeUrlWithUtm(item.meta.page.url);
+        }
+        return item;
+      },
+    });
+
+    window.__araxTrackEvent = (name: string, attrs?: Record<string, string>) => {
+      try {
+        faro.api?.pushEvent(name, attrs);
+      } catch {
+        // Ignore telemetry errors
+      }
+    };
+
+    document.addEventListener('astro:page-load', trackPageArrival);
+
+    document.addEventListener('click', (event) => {
+      const targetEl = event.target instanceof Element ? event.target.closest('a[href]') : null;
+      if (!targetEl) return;
+      const href = targetEl.getAttribute('href') || '';
+      const target = resolveCtaTarget(href);
+      if (target) {
+        window.__araxTrackEvent?.('arax_cta_click', {
+          target,
+          path: window.location.pathname || '/',
+        });
+      }
+    });
+
+    document.addEventListener('submit', (event) => {
+      const formEl = event.target instanceof HTMLFormElement ? event.target : null;
+      if (!formEl) return;
+      if (formEl.closest('#contact')) {
+        window.__araxTrackEvent?.('arax_contact_submit', {
+          path: window.location.pathname || '/',
+        });
+      }
+    });
+  } else if (typeof window !== 'undefined' && !window.__araxTrackEvent) {
+    window.__araxTrackEvent = () => {};
+  }
+</script>
