@@ -40,6 +40,6 @@ export const footerData = {
     { ariaLabel: 'LinkedIn (Founder)', icon: 'tabler:user', href: 'https://linkedin.com/in/arash-javan' },
   ],
   footNote: `
-    © 2026 ARAX LABS · Vienna, Austria. All rights reserved.
+    © 2026 ARAX LABS · Vienna, Austria. Cookie-free, anonymous performance &amp; region/network telemetry (no raw IP storage).
   `,
 };
